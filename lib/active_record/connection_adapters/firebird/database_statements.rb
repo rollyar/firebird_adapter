@@ -71,6 +71,7 @@ module ActiveRecord
         end
 
         def transaction_open?
+          connect unless active?
           @connection.transaction_started
         end
 

@@ -43,6 +43,26 @@ RSpec.describe "Firebird Connection" do
       # Reconectar para no afectar otros tests
       connection.reconnect!
     end
+
+    it "transaction_open? reconnects lazily instead of raising when disconnected" do
+      connection.disconnect!
+
+      expect { connection.transaction_open? }.not_to raise_error
+      expect(connection.transaction_open?).to be false
+      expect(connection).to be_active
+    end
+
+    it "can open a transaction as the very first operation after a disconnect" do
+      connection.disconnect!
+
+      expect do
+        ActiveRecord::Base.transaction(requires_new: true) do
+          SisTest.create!(field_varchar: "first_op_after_disconnect")
+        end
+      end.not_to raise_error
+
+      expect(SisTest.where(field_varchar: "first_op_after_disconnect").count).to eq(1)
+    end
   end
 
   describe "capabilities" do
