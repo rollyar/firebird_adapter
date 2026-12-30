@@ -252,6 +252,11 @@ as the active development branch targeting Rails 8.1+. The upstream
 [`FabioMR/firebird_adapter`](https://github.com/FabioMR/firebird_adapter)
 remains the historical home. Most PRs and CI runs land here first.
 
+Two earlier PRs against upstream (`#42`, `#44`) went unanswered and were
+closed; this fork is not waiting on upstream to merge anything and is used
+and installed directly from `rollyar/firebird_adapter` (see "Add to
+Gemfile" above and `fb` gem dependency below).
+
 ## 📞 Support
 
 - 📧 Issues: [GitHub Issues](https://github.com/rollyar/firebird_adapter/issues)

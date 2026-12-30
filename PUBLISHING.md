@@ -38,6 +38,9 @@ Options, in order of recommendation:
 2. **Coordinate with the original author**.
    Ask `FabioMR` to either release upstream or add this fork's maintainers as
    gem owners, so we can publish under the canonical name.
+   > Already tried: PRs `#42` and `#44` against upstream went unanswered for
+   > years and were closed. This fork now develops and publishes
+   > independently; don't block on upstream responding.
 3. **Use a private gem server** (Gemfury, a private gem server, or `gem` from a
    git source in the Gemfile). No public push required.
 
