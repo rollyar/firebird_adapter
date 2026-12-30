@@ -180,8 +180,10 @@ module ActiveRecord
                          "FLOAT"
                        when 27
                          "DOUBLE PRECISION"
-                       when 37
-                         field_scale && field_scale > 0 ? "DECFLOAT(#{field_scale})" : "DECFLOAT(16)"
+                       when 24
+                         "DECFLOAT(16)"
+                       when 25
+                         "DECFLOAT(34)"
                        when 794
                          field_scale && field_scale > 0 ? "DECIMAL(#{field_length || 18},#{field_scale})" : "DECIMAL(18,0)"
                        else
@@ -525,15 +527,14 @@ module ActiveRecord
         def add_column_comment(table_name, column_name, comment)
           return if comment.blank?
 
-          execute("COMMENT ON COLUMN #{quote_table_name(table_name)}.#{quote_column_name(column_name)} IS '#{comment.gsub(
-            "'", "''"
-          )}'")
+          column_ref = "#{quote_table_name(table_name)}.#{quote_column_name(column_name)}"
+          execute("COMMENT ON COLUMN #{column_ref} IS '#{quote_string(comment)}'")
         end
 
         def add_table_comment(table_name, comment)
           return if comment.blank?
 
-          execute("COMMENT ON TABLE #{quote_table_name(table_name)} IS '#{comment.gsub("'", "''")}'")
+          execute("COMMENT ON TABLE #{quote_table_name(table_name)} IS '#{quote_string(comment)}'")
         end
 
   def fetch_type_metadata(sql_type, cast_type = nil)

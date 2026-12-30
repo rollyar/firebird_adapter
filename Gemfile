@@ -12,6 +12,9 @@ gem "rspec_junit_formatter", "~> 0.6.0"
 
 gem "rubocop", "~> 1.21"
 
+# The official "fb" release on RubyGems (~> 0.10.0, see firebird_adapter.gemspec)
+# is missing a connection/transaction handling fix this adapter depends on.
+# Pinned to this fork until that fix ships in an official fb release.
 # gem "fb", "~> 0.10.1"
 gem "fb", git: "https://github.com/rollyar/fb.git"
 

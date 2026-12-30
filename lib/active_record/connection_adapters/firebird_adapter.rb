@@ -4,6 +4,7 @@ require "fb"
 require "active_record/connection_adapters/abstract_adapter"
 require "active_record/connection_adapters/firebird/column"
 require "active_record/connection_adapters/firebird/database_statements"
+require "active_record/connection_adapters/firebird/database_limits"
 require "active_record/connection_adapters/firebird/schema_statements"
 require "active_record/connection_adapters/firebird/quoting"
 require "active_record/connection_adapters/firebird/schema_definitions"
@@ -60,6 +61,7 @@ class FirebirdAdapter < AbstractAdapter
   end
 
       include Firebird::DatabaseStatements
+      include Firebird::DatabaseLimits
       include Firebird::SchemaStatements
       include Firebird::Quoting
 

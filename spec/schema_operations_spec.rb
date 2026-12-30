@@ -119,6 +119,17 @@ RSpec.describe "Schema Operations" do
 
         expect(connection.table_exists?(:test_table)).to be true
       end
+
+      it "reports DECFLOAT columns as DECFLOAT, not VARCHAR, if supported" do
+        skip "decfloat not supported" unless connection.supports_decfloat?
+
+        connection.create_table :test_table do |t|
+          t.column :price, :decfloat
+        end
+
+        price_col = connection.columns(:test_table).find { |c| c.name == "price" }
+        expect(price_col.sql_type).to start_with("DECFLOAT")
+      end
     end
   end
 
@@ -262,7 +273,10 @@ RSpec.describe "Schema Operations" do
     end
 
     it "adds a composite index" do
-      connection.add_index :test_table, %i[user_id email]
+      # Firebird's identifier limit is 31 chars; Rails' default generated name
+      # ("index_test_table_on_user_id_and_email") is 37, so pass an explicit
+      # short name as apps must for composite indexes on this adapter.
+      connection.add_index :test_table, %i[user_id email], name: "idx_test_table_uid_email"
 
       indexes = connection.indexes(:test_table)
       composite_index = indexes.find { |i| i.columns.map(&:upcase) == %w[USER_ID EMAIL] }

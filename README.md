@@ -155,12 +155,25 @@ Firebird over TCP.
 - **Bulk `ALTER TABLE`.** `supports_bulk_alter?` returns `false`; complex
   multi-column alters fall back to one statement per column.
 
+- **31-character identifier limit.** Table, column, index and alias names
+  are capped at 31 characters (Firebird 3's real limit). Rails' auto-generated
+  names for composite indexes can exceed this — pass an explicit short
+  `name:` to `add_index` when that happens.
+
 - **Identifier case.** Firebird folds unquoted identifiers to UPPERCASE.
   The adapter normalizes column/index metadata to lowercase to match Rails
   attribute conventions; this is always on and not configurable.
 
 - **`role:` config option.** Not honoured by this adapter (default
   `READ_WRITE`).
+
+- **`fb` gem comes from a fork, not RubyGems.** The `Gemfile` pins `fb` to
+  `https://github.com/rollyar/fb.git` instead of the `~> 0.10.0` release on
+  RubyGems. The official 0.10.x release is missing a connection/transaction
+  handling fix this adapter depends on (without it, some connection and
+  transaction flows misbehave). Use the fork until that fix lands in an
+  official `fb` release; see the comment next to the `fb` line in the
+  `Gemfile` for the same note.
 
 ## 🔍 Troubleshooting
 
