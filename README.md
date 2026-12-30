@@ -17,7 +17,7 @@ This version provides **full Rails 8.1+ compatibility** with support for:
 - **Ruby**: >= 3.3.6
 - **Rails**: >= 8.1.0
 - **Firebird**: 3.0.11+ (4.0.5+ and 5.0.1+ recommended for full features)
-- **fb gem**: ~> 0.10.0
+- **fb gem**: ~> 0.11.0
 
 ## 🛠️ Quick Start
 
@@ -168,7 +168,7 @@ Firebird over TCP.
   `READ_WRITE`).
 
 - **`fb` gem comes from a fork, not RubyGems.** The `Gemfile` pins `fb` to
-  `https://github.com/rollyar/fb.git` instead of the `~> 0.10.0` release on
+  `https://github.com/rollyar/fb.git` instead of the `~> 0.11.0` release on
   RubyGems. The official 0.10.x release is missing a connection/transaction
   handling fix this adapter depends on (without it, some connection and
   transaction flows misbehave). Use the fork until that fix lands in an
